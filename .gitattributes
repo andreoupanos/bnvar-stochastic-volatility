@@ -1,2 +1,3 @@
 bnvar_payroll_2023/raw/*.csv -text
 R/*.R -text
+*.sh text eol=lf

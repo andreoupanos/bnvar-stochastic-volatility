@@ -1,0 +1,122 @@
+$stage
+[1] "full"
+
+$design
+$design$settings
+$design$settings$d
+[1] 8
+
+$design$settings$T0
+[1] 96
+
+$design$settings$eps
+[1] 0.2
+
+$design$settings$increment_var
+[1] 0.015
+
+$design$settings$B_norm
+[1] 0.9
+
+$design$settings$chains
+[1] 4
+
+$design$settings$N
+[1] 6000
+
+$design$settings$burn
+[1] 2000
+
+$design$settings$thin
+[1] 2
+
+$design$settings$chunk
+[1] 1000
+
+$design$settings$extension
+[1] 6000
+
+
+$design$prior
+$design$prior$kappa
+[1] 1
+
+$design$prior$a_tau
+[1] 2
+
+$design$prior$b_tau
+[1] 0.04
+
+$design$prior$a_h
+[1] 2
+
+$design$prior$b_h
+[1] 0.02
+
+$design$prior$alpha_A
+[1] 0.25
+
+$design$prior$beta_A
+[1] 0
+
+$design$prior$mu_h0
+[1] 0
+
+$design$prior$s_h0_2
+[1] 2
+
+$design$prior$nu0_add
+[1] 2
+
+$design$prior$offset
+[1] 1e-04
+
+
+$design$md5
+                      R/numerics.R              R/volatility_blocks.R 
+"d21f81b0969456d3dd70d8b238973301" "2c1903be4b842d53d3c5ef7525a61846" 
+                       R/sampler.R       bnvar_simulation_v1/design.R 
+"ebeda66152f1f3ee8547882e4f495709" "1134d83f37f0fa0f5eb3daa052089207" 
+         bnvar_simulation_v1/fit.R       bnvar_simulation_v1/report.R 
+"1cd6f5dbd77a26e0f1db3d4616f56fb4" "002013969cff17f50a2fa3affe59652c" 
+
+$design$R
+[1] "R version 4.5.0 (2025-04-11)"
+
+$design$posterior
+[1] "1.6.1"
+
+
+$states
+
+  pass review 
+   832     18 
+
+$interpretation
+[1] "Negative paired differences favor the first method. Includes all available pairs, including flagged fits. Intervals quantify replication uncertainty."
+
+$session
+R version 4.5.0 (2025-04-11)
+Platform: x86_64-pc-linux-gnu
+Running under: Red Hat Enterprise Linux 9.9 (Plow)
+
+Matrix products: default
+BLAS/LAPACK: /nas/longleaf/rhel9/apps/r/4.5.0/lib/libopenblasp-r0.3.27.so;  LAPACK version 3.12.0
+
+locale:
+ [1] LC_CTYPE=en_US.UTF-8       LC_NUMERIC=C              
+ [3] LC_TIME=en_US.UTF-8        LC_COLLATE=en_US.UTF-8    
+ [5] LC_MONETARY=en_US.UTF-8    LC_MESSAGES=en_US.UTF-8   
+ [7] LC_PAPER=en_US.UTF-8       LC_NAME=C                 
+ [9] LC_ADDRESS=C               LC_TELEPHONE=C            
+[11] LC_MEASUREMENT=en_US.UTF-8 LC_IDENTIFICATION=C       
+
+time zone: America/New_York
+tzcode source: system (glibc)
+
+attached base packages:
+[1] stats     graphics  grDevices utils     datasets  methods   base     
+
+loaded via a namespace (and not attached):
+[1] compiler_4.5.0 tools_4.5.0   
+
