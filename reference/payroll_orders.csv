@@ -1,0 +1,6 @@
+order,states
+paper,IL IN IA KS MI MN MO NE ND OH SD WI
+reverse,WI SD OH ND NE MO MN MI KS IA IN IL
+shuffle1,NE IA ND MN IL MO KS MI SD IN OH WI
+shuffle2,IA MO NE IN ND KS SD MI WI IL MN OH
+shuffle3,IN IL NE IA MO MI KS WI ND SD OH MN

@@ -13,6 +13,16 @@ for (path in c("R/numerics.R","R/volatility_blocks.R","R/sampler.R")) source(pat
 
 # border network and model specification 
 states <- strsplit("IL IN IA KS MI MN MO NE ND OH SD WI"," ")[[1L]]
+# The optional fifth argument selects the state order for the sensitivity exercise.
+# The same labels index the graph, training columns and first-release observations.
+if (length(args) >= 5L) {
+  orders <- read.csv("reference/payroll_orders.csv", stringsAsFactors=FALSE)
+  selected <- orders$states[orders$order == args[5L]]
+  stopifnot(length(selected) == 1L)
+  permuted <- strsplit(selected, " ", fixed=TRUE)[[1L]]
+  stopifnot(identical(sort(permuted), sort(states)))
+  states <- permuted
+}
 d <- length(states)
 edges <- read.csv(file.path(pkg,"borders.csv"))
 W <- matrix(0,d,d,dimnames=list(states,states))

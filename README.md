@@ -12,6 +12,16 @@ This application forecasts the next BLS payroll release for twelve states at eac
 
 From this directory, run `python table.py` (Windows: `py -3 table.py`). This reads the 48 archived Longleaf scores in `reference/scores_2023.csv` and reports the four means, paired gains, win counts and the comparison excluding December.
 
+### Section 6 sensitivity to state ordering
+
+Run `python3 ordering.py` (Windows: `py -3 ordering.py`) from the repository root. This verifies the 36 original-order SV scores against Table 3 and recomputes the ordering comparison from [180 archived fits](reference/payroll_fit_diagnostics.csv). The [state lists](reference/payroll_orders.csv) give the original order, its reverse, and three random permutations fixed before refitting. The shuffles were generated with three successive calls to `rng.sample(states, 12)` from the paper order using Python's `rng = random.Random(20231208)`.
+
+Gain, Ex-Dec and Wins compare network SV with matched diagonal SV. Gain is the average monthly difference in joint log score per state. Ex-Dec omits December. Wins counts months with a positive difference. The five mean gains in file order are 0.0129, 0.0318, 0.0496, 0.0297 and 0.0297. The constant covariance column uses the archived benchmark. All nine flagged SV fits remain in the comparison. The archived mcse column estimates each score's Monte Carlo standard error from the variation in average predictive densities across four chains using the delta method.
+
+To refit, use the software listed below. Run `python3 ordering.py --smoke` for short January tests or `python3 ordering.py --refit` for all 180 fits. On Windows replace `python3` with `py -3` and supply `--rscript` as illustrated below if needed. The full run can take many hours. It runs sequentially and compares fresh scores with the archive. Run the same command after an interruption to reuse completed fits in `work/ordering/`. Start from a fresh copy if the code, data, order definitions or software environment change.
+
+Each ordering is held fixed across the twelve months and three SV models. The fitting script uses state labels to align training columns, lagged predictors, scales, released outcomes and both axes of the border graph. Month, model and chain seeds are reused across orderings. Each ordering uses the same twelve forecast outcomes.
+
 ### Refit from the employment data
 
 Use Python 3.8+ (standard library), R and the R package `posterior`. Install the package in R with `install.packages("posterior")` if needed. Longleaf used R 4.5.0. January spot checks also ran under Windows R 4.2.2 with posterior 1.3.1.
