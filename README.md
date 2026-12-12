@@ -22,6 +22,14 @@ python3 ordering.py
 
 The first command prints Tables 1 and 2 (Section 5), the second prints Table 3 (Section 6), and the third reports how the payroll forecasts change when we reorder the states. As a check, the mean gain of network SV over matched diagonal SV in Table 3 should be 0.0129 per state.
 
+## Fixed-design calculations in Sections 3 and 5
+
+Run `python3 check_cycle_risk.py` (Windows: `py -3 check_cycle_risk.py`) from the repository root. This script requires Python 3 and NumPy.
+
+For Section 3, the script computes the variance saving relative to unit-precision ridge, the sufficient threshold for lower prediction risk, and the graph energy of the four coefficient patterns in Table 1. For Section 5, it compares prediction risks for cycle graphs with 6, 12 and 24 nodes under identical and alternating coefficient rows. It reports risk ratios against both ridge benchmarks and decomposes the comparison with unit-precision ridge into additional squared bias and variance saved per equation.
+
+These calculations are deterministic and require no model fitting or external data.
+
 ## Section 5. Simulations
 
 The first table uses the archived fixed-design risks. For the second, the script pairs the losses from each simulation replication and computes the mean differences and Monte Carlo intervals. The [simulation instructions](bnvar_simulation_v1/README.md) explain how to repeat the fixed-design calculations locally with NumPy and how to run the full VAR experiment on Longleaf using Slurm.
